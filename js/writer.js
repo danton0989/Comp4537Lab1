@@ -1,7 +1,16 @@
 import { NotesManager } from './note.js';
+import {
+    MSG_ADD_NOTE,
+    MSG_LAST_SAVED,
+    MSG_BACK_BUTTON
+} from '../lang/messages/en/user.js';
 
 const SAVE_TIME_KEY = 'saveTime';
 const LAST_ID_KEY = 'lastNoteId';
+const CARDS_ID = 'cards';
+const SAVE_TIME_ID = 'save-time';
+const ADD_BTN_ID = 'add-btn';
+const BACK_BTN_ID = 'back-btn';
 
 class Writer {
     constructor() {
@@ -9,9 +18,10 @@ class Writer {
     }
 
     init() {
-        const addBtn = document.getElementById('add-btn');
+        document.getElementById(BACK_BTN_ID).textContent = MSG_BACK_BUTTON;
+        const addBtn = document.getElementById(ADD_BTN_ID);
+        addBtn.textContent = MSG_ADD_NOTE;
         addBtn.addEventListener('click', () => this.addNote());
-
         this.render();
         this.autoSave();
     }
@@ -51,9 +61,9 @@ class Writer {
     }
 
     render() {
-        const cardsContainer = document.getElementById('cards');
+        const cardsContainer = document.getElementById(CARDS_ID);
 
-        // Find the currently focused textarea and its cursor position
+        // Find the currently focused textarea and its cursor position (ChatGPT helped me with this part)
         const activeElement = document.activeElement;
         let focusedNoteId = null;
         let cursorPos = null;
@@ -64,7 +74,7 @@ class Writer {
 
         this.notes.renderWritableNotes(cardsContainer);
 
-        // Restore focus and cursor position if possible
+        // Restore focus and cursor position if possible (ChatGPT helped me with this part)
         if (focusedNoteId) {
             const newTextarea = cardsContainer.querySelector(`textarea[data-note-id='${focusedNoteId}']`);
             if (newTextarea) {
@@ -80,7 +90,7 @@ class Writer {
             const date = new Date(parseInt(saveTime, 10));
             const options = { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' };
             const formattedDate = date.toLocaleDateString(undefined, options);
-            document.getElementById('save-time').textContent = `Last saved: ${formattedDate}`;
+            document.getElementById(SAVE_TIME_ID).textContent = MSG_LAST_SAVED + formattedDate;
         }
     }
 }

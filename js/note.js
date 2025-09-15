@@ -1,4 +1,11 @@
 export const NOTES_KEY = 'notes';
+const REMOVE_LABEL = 'Remove';
+const CARD_CLASS = 'card';
+const READ_ONLY_CLASS = 'read-only';
+const REMOVE_BTN_CLASS = 'remove-btn';
+const DIV = 'div';
+const TEXTAREA = 'textarea';
+const BUTTON = 'button';
 
 export class Note {
     constructor(id, content = '') {
@@ -16,10 +23,6 @@ export class Note {
             content: this.content
         };
     }
-
-    // renderNote(writable) {
-    //     // TODO render individual note (editable or read-only based on context)
-    // }
 }
 
 export class NotesManager {
@@ -33,7 +36,6 @@ export class NotesManager {
         this.saveNotes();
     }
 
-    // TODO load notes from local storage to note objects (Working?)
     loadNotes() {
         const notes = localStorage.getItem(NOTES_KEY);
         const notesArray = notes ? JSON.parse(notes) : [];
@@ -57,20 +59,20 @@ export class NotesManager {
         container.innerHTML = '';
 
         this.notes.forEach(note => {
-            const card = document.createElement('div');
-            card.className = 'card';
+            const card = document.createElement(DIV);
+            card.className = CARD_CLASS;
 
-            const textarea = document.createElement('textarea');
+            const textarea = document.createElement(TEXTAREA);
             textarea.value = note.content;
-            textarea.dataset.noteId = note.id; // Add this line
+            textarea.dataset.noteId = note.id;
             textarea.addEventListener('input', (e) => {
                 note.updateContent(e.target.value);
                 this.saveNotes();
             });
 
-            const removeBtn = document.createElement('button');
-            removeBtn.textContent = 'Remove';
-            removeBtn.className = 'remove-btn';
+            const removeBtn = document.createElement(BUTTON);
+            removeBtn.textContent = REMOVE_LABEL;
+            removeBtn.className = REMOVE_BTN_CLASS;
             removeBtn.addEventListener('click', () => {
                 this.removeNote(note.id);
                 // Re-render after removal
@@ -88,8 +90,8 @@ export class NotesManager {
     renderReadOnlyNotes(container) {
         container.innerHTML = '';
         this.notes.forEach(note => {
-            const card = document.createElement('div');
-            card.className = 'read-only';
+            const card = document.createElement(DIV);
+            card.className = READ_ONLY_CLASS;
             card.innerText = note.content;
             container.appendChild(card);
         });
